@@ -41,11 +41,11 @@ class SyncWbDataCommand extends Command
                 $from,
                 $to,
                 function (string $entityName, int $page, int $lastPage, int $rows) {
-                    $this->output->write("\r  {$entityName}: page {$page}/{$lastPage}, rows {$rows}");
+                    if ($page === 1 || $page === $lastPage || $page % 10 === 0) {
+                        $this->line("  {$entityName}: page {$page}/{$lastPage}, rows {$rows}");
+                    }
                 }
             );
-
-            $this->newLine();
         }
 
         $this->info('Done.');

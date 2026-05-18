@@ -58,18 +58,13 @@ mysql -h 127.0.0.1 -P 3307 -u wb_user -pwb_pass_2026 wb_sync
 | `WB_API_BASE_URL` | `http://109.73.206.144:6969` |
 | `WB_API_KEY` | ключ из задания |
 | `WB_API_LIMIT` | `500` |
+| `WB_API_DELAY_MS` | `800` (пауза между страницами, защита от 429) |
 | `WB_SYNC_DATE_FROM` | `2020-01-01` |
 | `WB_SYNC_DATE_TO` | сегодня (если пусто) |
 
-## Git
+## Репозиторий
 
-```bash
-git init
-git add .
-git commit -m "WB API sync to MySQL"
-git remote add origin <your-repo-url>
-git push -u origin main
-```
+https://github.com/Nester0v474/php_test
 
 ## Примечания
 

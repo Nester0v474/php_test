@@ -66,6 +66,10 @@ class WbSyncService
 
                 $lastPage = (int) ($payload['meta']['last_page'] ?? 1);
                 $page++;
+
+                if ($page <= $lastPage) {
+                    usleep((int) config('wb_api.delay_ms', 500) * 1000);
+                }
             } while ($page <= $lastPage);
 
             $log->update([

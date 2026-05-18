@@ -13,11 +13,26 @@ class WbApiClient
         $query['key'] = config('wb_api.key');
         $query['limit'] = $query['limit'] ?? config('wb_api.limit');
 
-        $response = $this->client()
-            ->get($this->url($endpoint), $query)
-            ->throw();
+        $attempt = 0;
 
-        return $response->json();
+        while (true) {
+            try {
+                $response = $this->client()
+                    ->get($this->url($endpoint), $query)
+                    ->throw();
+
+                return $response->json();
+            } catch (RequestException $exception) {
+                if ($exception->response?->status() === 429 && $attempt < 10) {
+                    $attempt++;
+                    sleep(min(30, 2 ** $attempt));
+
+                    continue;
+                }
+
+                throw $exception;
+            }
+        }
     }
 
     private function client(): PendingRequest
@@ -25,7 +40,7 @@ class WbApiClient
         return Http::baseUrl(rtrim(config('wb_api.base_url'), '/'))
             ->acceptJson()
             ->timeout(120)
-            ->retry(3, 500, function (\Exception $exception) {
+            ->retry(3, 1000, function (\Exception $exception) {
                 return $exception instanceof RequestException
                     && $exception->response?->serverError();
             });
