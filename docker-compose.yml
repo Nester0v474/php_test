@@ -1,0 +1,22 @@
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: wb_sync_mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: wb_root_secret
+      MYSQL_DATABASE: wb_sync
+      MYSQL_USER: wb_user
+      MYSQL_PASSWORD: wb_pass_2026
+    ports:
+      - "3307:3306"
+    volumes:
+      - wb_mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-pwb_root_secret"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  wb_mysql_data:
